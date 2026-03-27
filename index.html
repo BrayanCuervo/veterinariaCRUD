@@ -1,0 +1,139 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Veterinario</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+<div id="login">
+    <div class="login-box">
+        <h2>🐾 VetSystem</h2>
+        <label>Usuario</label>
+        <input type="text" id="u">
+        <label>Contraseña</label>
+        <input type="password" id="p">
+        <button class="btn-verde" id="btn-login" onclick="ingresar()">Ingresar</button>
+        <p class="error" id="error-login"></p>
+        <p style="font-size:0.8em;color:#888;text-align:center;margin-top:10px">usuario: admin | clave: 1234</p>
+    </div>
+</div>
+
+
+<div id="dashboard">
+    <nav>
+        <span>🐾 VetSystem</span>
+        <button onclick="mostrar('mascotas')">🐶 Mascotas</button>
+        <button onclick="mostrar('propietarios')">👤 Propietarios</button>
+        <button onclick="mostrar('veterinarios')">🩺 Veterinarios</button>
+        <button onclick="salir()">Salir</button>
+    </nav>
+    <div id="contenido"></div>
+</div>
+
+
+<template id="vista-mascotas">
+    <div class="seccion">
+        <h2>🐶 Mascotas</h2>
+        <div class="fila-form">
+            <input type="text"   id="m-nombre"      placeholder="Nombre">
+            <input type="number" id="m-edad"        placeholder="Edad" min="0">
+            <select id="m-tipo">
+                <option value="">Tipo...</option>
+                <option>Perro</option><option>Gato</option><option>Conejo</option><option>Otro</option>
+            </select>
+            <input type="text" id="m-propietario" placeholder="Propietario">
+        </div>
+        <button class="btn-verde" onclick="guardarMascota()">Guardar</button>
+        <p class="error" id="err-m"></p>
+        <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Edad</th><th>Tipo</th><th>Propietario</th><th>Acciones</th></tr></thead>
+            <tbody id="body-mascotas"></tbody>
+        </table>
+    </div>
+</template>
+
+
+<template id="fila-mascota">
+    <tr>
+        <td class="num"></td>
+        <td class="nombre"></td>
+        <td class="edad"></td>
+        <td class="tipo"></td>
+        <td class="propietario"></td>
+        <td>
+            <button class="btn-editar">Editar</button>
+            <button class="btn-eliminar">Eliminar</button>
+        </td>
+    </tr>
+</template>
+
+
+<template id="vista-propietarios">
+    <div class="seccion">
+        <h2>👤 Propietarios</h2>
+        <div class="fila-form">
+            <input type="text" id="p-nombre"    placeholder="Nombre">
+            <input type="tel"  id="p-telefono"  placeholder="Teléfono">
+            <input type="text" id="p-direccion" placeholder="Dirección">
+        </div>
+        <button class="btn-verde" onclick="guardarPropietario()">Guardar</button>
+        <p class="error" id="err-p"></p>
+        <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th></tr></thead>
+            <tbody id="body-propietarios"></tbody>
+        </table>
+    </div>
+</template>
+
+
+<template id="fila-propietario">
+    <tr>
+        <td class="num"></td>
+        <td class="nombre"></td>
+        <td class="telefono"></td>
+        <td class="direccion"></td>
+        <td>
+            <button class="btn-editar">Editar</button>
+            <button class="btn-eliminar">Eliminar</button>
+        </td>
+    </tr>
+</template>
+
+
+<template id="vista-veterinarios">
+    <div class="seccion">
+        <h2>🩺 Veterinarios</h2>
+        <div class="fila-form">
+            <input type="text" id="v-nombre"       placeholder="Nombre">
+            <input type="text" id="v-especialidad" placeholder="Especialidad">
+            <input type="text" id="v-contacto"     placeholder="Contacto">
+        </div>
+        <button class="btn-verde" onclick="guardarVeterinario()">Guardar</button>
+        <p class="error" id="err-v"></p>
+        <table>
+            <thead><tr><th>#</th><th>Nombre</th><th>Especialidad</th><th>Contacto</th><th>Acciones</th></tr></thead>
+            <tbody id="body-veterinarios"></tbody>
+        </table>
+    </div>
+</template>
+
+
+<template id="fila-veterinario">
+    <tr>
+        <td class="num"></td>
+        <td class="nombre"></td>
+        <td class="especialidad"></td>
+        <td class="contacto"></td>
+        <td>
+            <button class="btn-editar">Editar</button>
+            <button class="btn-eliminar">Eliminar</button>
+        </td>
+    </tr>
+</template>
+<script src="js/app.js">
+</script>
+</body>
+</html>
